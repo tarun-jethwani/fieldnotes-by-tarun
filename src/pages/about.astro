@@ -1,0 +1,101 @@
+---
+import { getEntry, render } from "astro:content";
+import { Image } from "astro:assets";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import Socials from "@/components/Socials.astro";
+import profilePic from "@/assets/images/Profile_pic_white_bg_black&white.png";
+import config from "@/config";
+
+const about = await getEntry("pages", "about");
+
+if (!about) {
+  throw new Error(
+    "Missing content entry: `about.md` or `about.mdx` in `src/content/pages/`"
+  );
+}
+
+const { Content } = await render(about);
+
+const focusAreas = [
+  "Agentic AI",
+  "RAG pipelines",
+  "Architecture Design",
+  "Concurrency & performance",
+  "Data pipelines",
+  "CI/CD",
+  "Cloud & DevOps",
+  "Infrastructure",
+];
+---
+
+<Layout
+  title={`${about.data.title} | ${config.site.title}`}
+  description={about.data.description}
+  ogImage={about.data.ogImage}
+  canonicalURL={about.data.canonicalURL}
+>
+  <Header />
+
+  <Breadcrumb />
+
+  <Main pageTitle={about.data.title}>
+    <section
+      aria-label="Profile"
+      class="border-border bg-muted/40 mb-10 flex flex-col items-center gap-6 rounded-2xl border p-6 text-center sm:flex-row sm:items-start sm:p-8 sm:text-start"
+    >
+      <Image
+        src={profilePic}
+        alt="Portrait of Tarun Jethwani"
+        width={320}
+        height={320}
+        loading="eager"
+        class="border-accent/60 size-36 shrink-0 rounded-full border-2 object-cover object-[50%_30%] shadow-md sm:size-40"
+      />
+      <div class="min-w-0">
+        <p class="text-2xl font-bold tracking-tight sm:text-3xl">
+          Tarun Jethwani
+        </p>
+        <p class="text-accent mt-1 font-medium">
+          Agentic AI Architect · Software Engineer · Cloud &amp; Infrastructure
+        </p>
+        <p class="text-muted-foreground mt-1 text-sm">
+          ~9 years building for banks, energy companies and consultancies in
+          India and Europe
+        </p>
+        <ul
+          class="mt-4 flex flex-wrap justify-center gap-2 sm:justify-start"
+          aria-label="Focus areas"
+        >
+          {
+            focusAreas.map(area => (
+              <li class="border-border rounded-full border px-3 py-0.5 text-xs">
+                {area}
+              </li>
+            ))
+          }
+        </ul>
+        <div
+          class="mt-4 flex flex-col items-center gap-1 sm:flex-row sm:gap-3"
+        >
+          <Socials />
+          <a
+            href="mailto:Tarun.Jethwani@outlook.com"
+            class="hover:text-accent text-sm underline decoration-dashed underline-offset-4"
+          >
+            Tarun.Jethwani@outlook.com
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="app-prose">
+      <Content />
+    </div>
+  </Main>
+
+  <Footer />
+</Layout>
